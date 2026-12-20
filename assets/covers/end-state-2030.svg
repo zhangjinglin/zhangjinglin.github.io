@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1000" viewBox="0 0 1900 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131a22"/>
+      <stop offset="0.55" stop-color="#10161e"/>
+      <stop offset="1" stop-color="#0a0d11"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7df9e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f7df9e" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="tabletop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a6742"/>
+      <stop offset="1" stop-color="#5d422a"/>
+    </linearGradient>
+    <linearGradient id="toolbox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a57c4e"/>
+      <stop offset="1" stop-color="#6e4f30"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.85">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.42"/>
+    </radialGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2cf8a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f2cf8a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0"/>
+    </filter>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1900" height="1000" fill="url(#bg)"/>
+  <rect x="0" y="238" width="1900" height="2" fill="#ffffff" opacity="0.045"/>
+  <rect x="0" y="452" width="1900" height="2" fill="#ffffff" opacity="0.03"/>
+
+  <!-- high window -->
+  <g>
+    <rect x="975" y="-10" width="380" height="165" fill="#f3dfae"/>
+    <rect x="1062" y="-10" width="12" height="165" fill="#2a2118"/>
+    <rect x="1149" y="-10" width="12" height="165" fill="#2a2118"/>
+    <rect x="1236" y="-10" width="12" height="165" fill="#2a2118"/>
+    <rect x="975" y="152" width="380" height="8" fill="#1c150f"/>
+  </g>
+
+  <!-- light shaft -->
+  <polygon points="1005,160 1320,160 1560,585 745,585" fill="url(#shaft)" filter="url(#soft)"/>
+  <ellipse cx="1150" cy="770" rx="620" ry="150" fill="url(#pool)"/>
+
+  <!-- dust in the light -->
+  <g fill="#ffeeb8">
+    <circle cx="1080" cy="280" r="3.5" opacity="0.7"/>
+    <circle cx="1180" cy="350" r="2.5" opacity="0.55"/>
+    <circle cx="1120" cy="430" r="3" opacity="0.6"/>
+    <circle cx="1260" cy="300" r="2" opacity="0.5"/>
+    <circle cx="1020" cy="380" r="2.2" opacity="0.5"/>
+    <circle cx="1200" cy="480" r="2.8" opacity="0.45"/>
+    <circle cx="1310" cy="420" r="2" opacity="0.4"/>
+    <circle cx="980" cy="300" r="2" opacity="0.45"/>
+  </g>
+
+  <!-- far-side chair backs peeking over the table -->
+  <g fill="#241a10">
+    <rect x="330" y="500" width="86" height="62" rx="4"/>
+    <rect x="560" y="496" width="86" height="66" rx="4"/>
+    <rect x="1210" y="498" width="86" height="64" rx="4"/>
+    <rect x="1460" y="504" width="86" height="58" rx="4"/>
+  </g>
+
+  <!-- table -->
+  <g>
+    <polygon points="230,548 1670,548 1745,608 155,608" fill="url(#tabletop)"/>
+    <polygon points="155,608 1745,608 1745,652 155,652" fill="#38271a"/>
+    <rect x="245" y="652" width="42" height="165" fill="#241910"/>
+    <rect x="1610" y="652" width="42" height="165" fill="#241910"/>
+    <rect x="287" y="760" width="1323" height="22" fill="#1d130c"/>
+  </g>
+
+  <!-- toolbox, closed -->
+  <g>
+    <rect x="862" y="478" width="250" height="74" rx="6" fill="url(#toolbox)"/>
+    <rect x="850" y="456" width="274" height="30" rx="6" fill="#8f663c"/>
+    <path d="M940 456 q47 -34 94 0" fill="none" stroke="#3a2a18" stroke-width="9"/>
+    <rect x="970" y="492" width="34" height="26" rx="3" fill="#33240f"/>
+    <rect x="862" y="478" width="250" height="8" fill="#d9b078" opacity="0.55"/>
+  </g>
+
+  <!-- enamel mug -->
+  <g>
+    <path d="M1308 498 q44 6 40 34 q-3 24 -38 28" fill="none" stroke="#cfc0a4" stroke-width="9"/>
+    <path d="M1248 492 h62 l-6 62 q-25 8 -50 0 z" fill="#d9cbb0"/>
+    <ellipse cx="1279" cy="492" rx="31" ry="7" fill="#efe3c8"/>
+  </g>
+
+  <!-- front chairs, empty, tucked in -->
+  <g fill="#160f08">
+    <g>
+      <rect x="298" y="618" width="96" height="128" rx="6"/>
+      <rect x="278" y="742" width="136" height="18" rx="4"/>
+      <rect x="288" y="760" width="14" height="126"/>
+      <rect x="390" y="760" width="14" height="126"/>
+    </g>
+    <g>
+      <rect x="538" y="618" width="96" height="128" rx="6"/>
+      <rect x="518" y="742" width="136" height="18" rx="4"/>
+      <rect x="528" y="760" width="14" height="126"/>
+      <rect x="630" y="760" width="14" height="126"/>
+    </g>
+    <g>
+      <rect x="778" y="618" width="96" height="128" rx="6"/>
+      <rect x="758" y="742" width="136" height="18" rx="4"/>
+      <rect x="768" y="760" width="14" height="126"/>
+      <rect x="870" y="760" width="14" height="126"/>
+    </g>
+    <g>
+      <rect x="1018" y="618" width="96" height="128" rx="6"/>
+      <rect x="998" y="742" width="136" height="18" rx="4"/>
+      <rect x="1008" y="760" width="14" height="126"/>
+      <rect x="1110" y="760" width="14" height="126"/>
+    </g>
+    <g>
+      <rect x="1258" y="618" width="96" height="128" rx="6"/>
+      <rect x="1238" y="742" width="136" height="18" rx="4"/>
+      <rect x="1248" y="760" width="14" height="126"/>
+      <rect x="1350" y="760" width="14" height="126"/>
+    </g>
+    <g>
+      <rect x="1498" y="618" width="96" height="128" rx="6"/>
+      <rect x="1478" y="742" width="136" height="18" rx="4"/>
+      <rect x="1488" y="760" width="14" height="126"/>
+      <rect x="1590" y="760" width="14" height="126"/>
+    </g>
+  </g>
+  <!-- rim light on chair tops -->
+  <g stroke="#9a7448" stroke-width="3" opacity="0.75">
+    <line x1="298" y1="621" x2="394" y2="621"/>
+    <line x1="538" y1="621" x2="634" y2="621"/>
+    <line x1="778" y1="621" x2="874" y2="621"/>
+    <line x1="1018" y1="621" x2="1114" y2="621"/>
+    <line x1="1258" y1="621" x2="1354" y2="621"/>
+    <line x1="1498" y1="621" x2="1594" y2="621"/>
+  </g>
+
+  <!-- floor -->
+  <rect x="0" y="880" width="1900" height="120" fill="#07090c" opacity="0.75"/>
+
+  <!-- vignette + grain -->
+  <rect width="1900" height="1000" fill="url(#vignette)"/>
+  <rect width="1900" height="1000" filter="url(#grain)" opacity="0.05"/>
+</svg>
