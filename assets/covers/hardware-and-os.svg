@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1000" viewBox="0 0 1900 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141c26"/>
+      <stop offset="0.55" stop-color="#10161e"/>
+      <stop offset="1" stop-color="#090c10"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1016"/>
+      <stop offset="1" stop-color="#05070a"/>
+    </linearGradient>
+    <linearGradient id="cabinet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3743"/>
+      <stop offset="0.55" stop-color="#1e2731"/>
+      <stop offset="1" stop-color="#131920"/>
+    </linearGradient>
+    <linearGradient id="cabinetSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#18202a"/>
+      <stop offset="1" stop-color="#0e141b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26313d"/>
+      <stop offset="1" stop-color="#161e27"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#f5b955" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f5b955" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8c96f" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#ffdf9a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f8c96f" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.85">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0"/>
+    </filter>
+  </defs>
+
+  <!-- room backdrop -->
+  <rect width="1900" height="1000" fill="url(#bg)"/>
+  <rect x="0" y="228" width="1900" height="2" fill="#ffffff" opacity="0.04"/>
+  <rect x="0" y="430" width="1900" height="2" fill="#ffffff" opacity="0.025"/>
+
+  <!-- side racks, dim -->
+  <g opacity="0.85">
+    <rect x="255" y="360" width="250" height="500" rx="6" fill="url(#cabinetSide)"/>
+    <rect x="255" y="360" width="250" height="16" fill="#283440"/>
+    <g fill="#0b1015">
+      <rect x="285" y="410" width="190" height="18" rx="3"/>
+      <rect x="285" y="448" width="190" height="18" rx="3"/>
+      <rect x="285" y="486" width="190" height="18" rx="3"/>
+      <rect x="285" y="524" width="190" height="18" rx="3"/>
+    </g>
+    <rect x="1395" y="360" width="250" height="500" rx="6" fill="url(#cabinetSide)"/>
+    <rect x="1395" y="360" width="250" height="16" fill="#283440"/>
+    <g fill="#0b1015">
+      <rect x="1425" y="410" width="190" height="18" rx="3"/>
+      <rect x="1425" y="448" width="190" height="18" rx="3"/>
+      <rect x="1425" y="486" width="190" height="18" rx="3"/>
+      <rect x="1425" y="524" width="190" height="18" rx="3"/>
+    </g>
+  </g>
+
+  <!-- floor -->
+  <rect x="0" y="860" width="1900" height="140" fill="url(#floor)"/>
+  <rect x="0" y="860" width="1900" height="2" fill="#ffffff" opacity="0.04"/>
+
+  <!-- warm light pool on floor -->
+  <ellipse cx="950" cy="878" rx="360" ry="46" fill="url(#glow)" opacity="0.35" filter="url(#soft)"/>
+
+  <!-- central mainframe -->
+  <g>
+    <!-- side depth -->
+    <polygon points="755,300 785,275 1115,275 1145,300 1145,860 755,860" fill="url(#cabinet)"/>
+    <!-- front face -->
+    <rect x="755" y="300" width="390" height="560" rx="10" fill="url(#cabinet)"/>
+    <!-- top bevel -->
+    <polygon points="755,300 785,275 1115,275 1145,300" fill="#36434f"/>
+    <rect x="755" y="300" width="390" height="10" fill="#46545f" opacity="0.7"/>
+
+    <!-- upper panel -->
+    <rect x="790" y="340" width="320" height="200" rx="6" fill="url(#panel)"/>
+    <rect x="790" y="340" width="320" height="200" rx="6" fill="none" stroke="#3b4956" stroke-width="2" opacity="0.7"/>
+
+    <!-- glowing service slot (single warm light source) -->
+    <ellipse cx="950" cy="440" rx="150" ry="90" fill="url(#glow)" filter="url(#soft)"/>
+    <rect x="818" y="414" width="264" height="52" rx="26" fill="#0a0d11"/>
+    <rect x="826" y="424" width="248" height="32" rx="16" fill="url(#slot)"/>
+    <rect x="838" y="436" width="224" height="8" rx="4" fill="#fff0c4" opacity="0.8"/>
+
+    <!-- indicator row (unlit) -->
+    <g fill="#0d1319">
+      <circle cx="838" cy="505" r="6"/>
+      <circle cx="866" cy="505" r="6"/>
+      <circle cx="894" cy="505" r="6"/>
+      <circle cx="922" cy="505" r="6"/>
+      <circle cx="950" cy="505" r="6"/>
+      <circle cx="978" cy="505" r="6"/>
+      <circle cx="1006" cy="505" r="6"/>
+      <circle cx="1034" cy="505" r="6"/>
+      <circle cx="1062" cy="505" r="6"/>
+    </g>
+
+    <!-- drive bays -->
+    <g>
+      <rect x="790" y="580" width="320" height="58" rx="4" fill="#10161d"/>
+      <rect x="804" y="594" width="210" height="30" rx="3" fill="#0a0e13"/>
+      <rect x="1036" y="596" width="60" height="26" rx="3" fill="#1d2732"/>
+      <rect x="790" y="652" width="320" height="58" rx="4" fill="#10161d"/>
+      <rect x="804" y="666" width="210" height="30" rx="3" fill="#0a0e13"/>
+      <rect x="1036" y="668" width="60" height="26" rx="3" fill="#1d2732"/>
+      <rect x="790" y="724" width="320" height="58" rx="4" fill="#10161d"/>
+      <rect x="804" y="738" width="210" height="30" rx="3" fill="#0a0e13"/>
+      <rect x="1036" y="740" width="60" height="26" rx="3" fill="#1d2732"/>
+    </g>
+
+    <!-- base feet -->
+    <rect x="775" y="840" width="70" height="20" rx="4" fill="#0a0e13"/>
+    <rect x="1055" y="840" width="70" height="20" rx="4" fill="#0a0e13"/>
+
+    <!-- rim light -->
+    <rect x="755" y="300" width="4" height="560" fill="#6d7f8d" opacity="0.35"/>
+    <rect x="1141" y="300" width="4" height="560" fill="#05080b" opacity="0.6"/>
+  </g>
+
+  <!-- removed maintenance panel leaning at right -->
+  <g>
+    <polygon points="1248,742 1420,716 1446,864 1276,892" fill="#1a222c"/>
+    <polygon points="1248,742 1420,716 1424,730 1252,756" fill="#2c3844"/>
+    <g stroke="#0c1117" stroke-width="7" stroke-linecap="round">
+      <line x1="1290" y1="790" x2="1392" y2="775"/>
+      <line x1="1296" y1="822" x2="1398" y2="807"/>
+      <line x1="1302" y1="854" x2="1404" y2="839"/>
+    </g>
+  </g>
+
+  <!-- loose screwdriver on floor, left-center -->
+  <g transform="translate(520 872) rotate(-8)">
+    <rect x="0" y="0" width="108" height="14" rx="7" fill="#9a6b3a"/>
+    <rect x="104" y="3" width="76" height="8" rx="4" fill="#7d8a94"/>
+    <rect x="176" y="2" width="14" height="10" rx="2" fill="#aab4bc"/>
+  </g>
+
+  <!-- cool ambient haze -->
+  <ellipse cx="950" cy="560" rx="520" ry="300" fill="#4f6a80" opacity="0.05" filter="url(#soft)"/>
+
+  <!-- vignette + grain -->
+  <rect width="1900" height="1000" fill="url(#vignette)"/>
+  <rect width="1900" height="1000" filter="url(#grain)" opacity="0.05"/>
+</svg>
