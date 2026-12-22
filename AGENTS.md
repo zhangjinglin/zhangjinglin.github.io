@@ -219,6 +219,7 @@ url: "/2016/12/FMS01-brew/"
 - 校验：`**` 计数 18（9 处粗体全渲染为 `<strong>`）、正文无 ASCII 直引号；本地正式 `hugo` 构建通过，`public/2026/12/solid-state-battery/` 已生成
 - 题图 `assets/images/solid-state-battery.jpg`（深炭黑房间中央竖立的手机剪影 + 屏内三格暖黄电量条 + 底部充电线沿地面向右），SVG 源 `assets/covers/solid-state-battery.svg`，1900×1000 → 1920×1011、45 KB
 - 顺手更新：内容现状 49 → 50 篇
+- 同日补：正文插入用户提供的竖版信息图 `static/2026/12/solid-state-battery/infographic.jpg`（1500×2000、499 KB），位置在开头引言之后、第一节之前
 
 ### 2026-12-21 — 发布《硬件与操作系统：从近代史的“刷机”到 AI 时代的社会治理》
 
