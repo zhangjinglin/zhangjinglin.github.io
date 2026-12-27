@@ -226,6 +226,15 @@ url: "/2016/12/FMS01-brew/"
 
 ## 变更日志
 
+### 2026-12-27 — 开启 Artalk 评论与文章阅读量（自建后端）
+
+- 未迁移博客站点；在 GitHub Pages + Hugo 上外挂动态评论。FixIt `params.toml`：`[comment] enable = true`、`[comment.artalk]` 指向 `server = "https://comments.jiv.cc.cd"`、`site = "张景林的博客"`（`img_upload = false`、关上传），Vercount 脚本地址修正为 `https://www.vercount.one/js`（原地址 301 跳转）。
+- 后端：Artalk v2.11.0，部署在 Oracle VPS162（`oracle-161` / `161.33.3.162`）`/opt/artalk/`，systemd 服务 `artalk.service`（专用用户 `artalk` 运行，仅监听 `127.0.0.1:18080`），SQLite 数据在 `/opt/artalk/data/artalk.db`。
+- 公网入口：挂在 VPS162 现有 Cloudflare Tunnel `bca98ea7-6b8f-47fc-aa57-e2564603cf17`（`cloudflared-ags2.service`）的 `/root/.cloudflared/config.yml` ingress 最上方（原配置备份为 `config.yml.bak-20261227-142625-artalk`），DNS CNAME `comments.jiv.cc.cd` 走 CF 代理。
+- 配置要点：`trusted_domains = ["https://zhangjinglin.github.io"]`（CORS 已实测通过）、`auth.anonymous = true`（昵称免登录评论）、内置 `image` 图形验证码（未开 Turnstile，CF Token 无 Turnstile 权限）、关键词命中转待审核、`body_limit: 2`。
+- 管理员账号 `admin`（邮箱 `zhangjinglin@gmail.com`），密码保存在 `.99` 的 `~/.config/artalk/admin.env`（600）；后台地址 `https://comments.jiv.cc.cd`。
+- 阅读量由 Artalk `pv_add` 提供（`artalk-visitor-count`），开启 Artalk 后模板自动不再渲染 Busuanzi 单篇 PV；页脚全站 UV/PV 仍用 Vercount，详细来源分析仍看 Umami。
+
 ### 2026-12-27 — 发布《四个大模型押注 2027：共识在裂缝里，分歧在验收标准里》
 
 - 来源：用户提供的《2027十大预测-各模型预测原文汇总.md》（Gemini、ChatGPT、Kimi K 3.1 Pro、Claude Sonnet 5.5 各十条，信息截止 2026-12-19），总结改写为约 5000 汉字博客稿：四种下注风格与概率均值、五条共识裂缝、五组正面分歧/对赌（霍尔木兹、美联储年底利率、俄乌 30 天 vs 90 天停火、mRNA 疫苗、AI 算力链口径差）、四种模型性格、2027 验货日历；明确注明背景快照未对齐（布油 110 vs 84 美元）且未逐条外部核查

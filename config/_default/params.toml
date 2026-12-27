@@ -556,14 +556,14 @@ Mix = false
 
 # Comment configuration.
 [comment]
-enable = false
+enable = true
 
 # Artalk comment configuration.
 # See: [Artalk](https://artalk.js.org/)
 [comment.artalk]
-enable = false
-server = "https://yourdomain"
-site = "默认站点"
+enable = true
+server = "https://comments.jiv.cc.cd"
+site = "张景林的博客"
 # Prefer remote (backend) configuration over local.
 # If true, remote config takes priority; if false (default), local config overrides remote.
 prefer_remote_conf = false
@@ -574,7 +574,7 @@ editor_travel = true
 flat_mode = "auto"
 # Enable lightgallery support.
 lightgallery = false
-locale = ""
+locale = "zh-CN"
 emoticons = ""
 nest_max = 2
 # Available values: ["DATE_ASC", "DATE_DESC", "VOTE_UP_DESC"]
@@ -584,7 +584,7 @@ vote_down = false
 ua_badge = true
 list_sort = true
 list_unread_highlight = false
-img_upload = true
+img_upload = false
 # Available values: [false, "native", "data-src"]
 img_lazy_load = false
 preview = true
@@ -1254,7 +1254,7 @@ font_family = "inherit"
 # Whether to enable busuanzi count.
 enable = true
 # Busuanzi count core script source. Default is https://vercount.one/js.
-source = "https://vercount.one/js"
+source = "https://www.vercount.one/js"
 # Whether to show the site views.
 site_views = true
 # Whether to show the page views.
